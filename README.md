@@ -23,8 +23,8 @@ Articles stay in their original language (French, Dutch, German, Luxembourgish, 
 Flatpak is the only Linux format (app ID `org.mraurevox.PluriView`, GNOME 51 runtime). Download `org.mraurevox.PluriView-<version>.flatpak` from the [latest release](https://github.com/Mr-Aurevo-X/PluriView-Linux/releases/latest), check its SHA-256 against the release notes, and install it:
 
 ```bash
-sha256sum org.mraurevox.PluriView-2.2.0.flatpak
-flatpak install --user org.mraurevox.PluriView-2.2.0.flatpak
+sha256sum org.mraurevox.PluriView-2.2.1.flatpak
+flatpak install --user org.mraurevox.PluriView-2.2.1.flatpak
 flatpak run org.mraurevox.PluriView
 ```
 
