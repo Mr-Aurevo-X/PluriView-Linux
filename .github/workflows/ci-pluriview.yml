@@ -1,8 +1,7 @@
 # Copyright (C) 2026 Mr-Aurevo-X
 # SPDX-License-Identifier: GPL-3.0-or-later
 # CI de PluriView : sur les PR seulement (pas de second run au merge), quand l'app,
-# le cœur ou les dépendances changent. Windows se vérifie en local avant un merge.
-# Le build Windows est dans windows.yml, lancé à la main : ses minutes comptent double.
+# le cœur ou les dépendances changent.
 
 name: CI PluriView
 
