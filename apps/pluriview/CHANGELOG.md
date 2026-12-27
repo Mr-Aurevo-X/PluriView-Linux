@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.2
+
+- **Linux**: the update check keeps working after the repository moves from `Mr-Aurevo-X` to `MrAurevo`.
+- **Linux**: the title bar shows the app name and its version. The author is displayed as Mr-Aurevo.
+
 ## 2.2.1
 
 - **Linux**: the task bar (KDE Plasma and others) now attaches the window to the app's icon. The window class (Wayland app ID, X11 WM_CLASS) is now `org.mraurevox.PluriView`, the Flatpak app ID, and the `.desktop` file declares the same `StartupWMClass`. Windows and Android are unchanged.
