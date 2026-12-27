@@ -39,6 +39,8 @@ const UPDATE_HOSTS: [&str; 3] = [
     "objects.githubusercontent.com",
 ];
 const MAX_UPDATE_BODY: usize = 64_000;
+/// Un dépôt transféré à un autre propriétaire en demande trois (voir les tests).
+const MAX_UPDATE_REDIRECTS: usize = 5;
 /// Cours de la Bourse : seules ces adresses sont lues, rien d'autre.
 const MARKET_URLS: [&str; 13] = [
     "https://query1.finance.yahoo.com/v8/finance/chart/%5EBFX?range=1d&interval=1d",
@@ -448,7 +450,7 @@ async fn check_update() -> UpdateCheck {
     };
     let Ok(http) = reqwest::Client::builder()
         .redirect(reqwest::redirect::Policy::custom(|attempt| {
-            if attempt.previous().len() >= 5 {
+            if attempt.previous().len() >= MAX_UPDATE_REDIRECTS {
                 attempt.error("trop de redirections")
             } else if update_url_ok(attempt.url()) {
                 attempt.follow()
@@ -852,6 +854,32 @@ mod tests {
         assert!(super::MARKET_URLS
             .iter()
             .any(|raw| raw.contains("EXR/D.CHF.EUR")));
+    }
+
+    /// Redirections de GitHub une fois le dépôt transféré à MrAurevo (relevées sur
+    /// PluriView-Releases, déjà transféré) : chacune est suivie, sans atteindre la limite.
+    #[test]
+    fn update_check_follows_a_transferred_repository() {
+        let new_owner = super::UPDATE_URL.replace("/Mr-Aurevo-X/", "/MrAurevo/");
+        assert_ne!(new_owner, super::UPDATE_URL);
+        let hops = [
+            new_owner.clone(),
+            new_owner.replace("/latest/download/", "/download/v9.1.0/"),
+            "https://release-assets.githubusercontent.com/github-production-release-asset/1/2?sp=r"
+                .to_string(),
+        ];
+        for hop in &hops {
+            assert!(update_url_ok(&Url::parse(hop).unwrap()), "{hop}");
+        }
+        // La redirection n° n est refusée dès que n atteint la limite.
+        assert!(hops.len() < super::MAX_UPDATE_REDIRECTS);
+        for bad in [
+            "http://github.com/MrAurevo/x/releases/latest/download/latest.json",
+            "https://github.com.evil.example/MrAurevo/x/releases/latest/download/latest.json",
+            "https://github.com@evil.example/MrAurevo/x/releases/latest/download/latest.json",
+        ] {
+            assert!(!update_url_ok(&Url::parse(bad).unwrap()), "{bad}");
+        }
     }
 
     #[test]

@@ -20,7 +20,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint && npm test",
-    "test": "node --experimental-strip-types --import ./tests/register.mjs --test tests/identity.test.ts tests/legal.test.ts tests/reader.test.ts tests/sources.test.ts tests/i18n.test.ts tests/wire.test.ts tests/feeds.test.ts tests/market.test.ts tests/charter.test.ts tests/updates.test.ts tests/edition.test.ts tests/links.test.ts tests/mobile.test.ts",
+    "test": "node --experimental-strip-types --import ./tests/register.mjs --test tests/identity.test.ts tests/legal.test.ts tests/reader.test.ts tests/sources.test.ts tests/i18n.test.ts tests/wire.test.ts tests/feeds.test.ts tests/market.test.ts tests/charter.test.ts tests/updates.test.ts tests/updates-linux.test.ts tests/edition.test.ts tests/links.test.ts tests/mobile.test.ts",
     "release": "node scripts/publish-release.mjs --preflight && npm run installer && node scripts/release-manifest.mjs && node scripts/publish-release.mjs"
   },
   "dependencies": {

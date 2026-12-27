@@ -106,3 +106,13 @@ test("l'installeur passe par le script qui retire les chemins de build", () => {
   assert.ok(ci.includes("cancel-in-progress: true"));
   assert.ok(!/run: npm run tauri build/.test(ci));
 });
+
+test("an installer moved to the new owner opens the right release page", () => {
+  const file = (owner: string, host = "https://github.com") => `${host}/${owner}/PluriView-Releases/releases/download/v9.1.0/x.exe`;
+  const page = "https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/tag/v9.1.0";
+  assert.equal(releasePageUrl(file("Mr-Aurevo-X")), page);
+  assert.equal(releasePageUrl(file("MrAurevo")), page);
+  for (const owner of ["mraurevo-x", "Mr-Aurevo", "evil/MrAurevo"]) assert.equal(releasePageUrl(file(owner)), RELEASES_PAGE, owner);
+  assert.equal(releasePageUrl(file("MrAurevo", "https://github.com.evil.example")), RELEASES_PAGE);
+  assert.equal(releasePageUrl(file("MrAurevo", "http://github.com")), RELEASES_PAGE);
+});
