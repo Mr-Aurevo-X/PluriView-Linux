@@ -40,7 +40,7 @@ test("license_metadata", () => {
   const cargo = read("src-tauri/Cargo.toml");
   assert.equal(pkg.license, "GPL-3.0-or-later");
   assert.equal(pkg.author, "Mr-Aurevo-X");
-  assert.equal(tauri.bundle.copyright, COPYRIGHT);
+  assert.equal(tauri.bundle.copyright, "Copyright (C) 2026 Mr-Aurevo");
   assert.equal(tauri.bundle.licenseFile, "../LICENSE");
   assert.match(cargo, /^authors = \["Mr-Aurevo-X"\]/m);
   assert.match(cargo, /^license = "GPL-3\.0-or-later"/m);

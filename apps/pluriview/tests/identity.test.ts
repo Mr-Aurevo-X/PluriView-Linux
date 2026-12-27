@@ -31,10 +31,15 @@ test("version_shown_like_sibling_apps", () => {
   for (const file of ["src/components/app-shell.tsx", "src/App.tsx"]) {
     assert.match(read(file), /PluriView <span className="app-version">v\{APP_VERSION\}<\/span>/, file);
   }
-  assert.doesNotMatch(read("src/components/title-bar.tsx"), /APP_VERSION/);
   assert.ok(
     read("src/styles.css").includes(
       ".app-version { font-family: var(--mono); font-size: 0.42em; font-weight: 400; color: var(--ink-soft); vertical-align: middle; margin-left: 0.35rem; letter-spacing: 0; }",
     ),
   );
+});
+
+test("la barre de titre : nom puis version, sans MX ni Mr-Aurevo-X", () => {
+  const bar = read("src/components/title-bar.tsx").replace(/^\/(\*\*[\s\S]*?\*\/|\/.*(\r?\n\/\/.*)*)/, "");
+  assert.match(bar, /<strong>PluriView<\/strong>\s*<span className="titlebar-version">\{APP_VERSION\}<\/span>/);
+  assert.doesNotMatch(bar, /Mr-Aurevo-X|\bMX\b/);
 });
