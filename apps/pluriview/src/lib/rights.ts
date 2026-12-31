@@ -53,7 +53,7 @@ export const SERVICE_SOURCES: SourceRow[] = [
     name: "PluriView-Releases (GitHub)",
     kind: "service",
     desk: null,
-    url: "https://github.com/Mr-Aurevo-X/PluriView-Releases",
+    url: "https://github.com/MrAurevo/PluriView-Releases",
     host: "github.com",
     terms: "termsGithub",
   },

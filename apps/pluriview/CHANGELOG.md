@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.3
+
+- **Security**: `zbus` updated to 5.19.2 (RUSTSEC-2026-0724). An unusual message from another program on the machine could cut the app off from D-Bus.
+- **Linux**: links and the update check now use the `MrAurevo` addresses.
+
 ## 2.2.2
 
 - **Linux**: the update check keeps working after the repository moves from `Mr-Aurevo-X` to `MrAurevo`.

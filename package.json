@@ -1,11 +1,11 @@
 {
   "name": "pluriview-linux",
   "private": true,
-  "version": "2.2.2",
+  "version": "2.2.3",
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Mr-Aurevo-X/PluriView-Linux.git"
+    "url": "https://github.com/MrAurevo/PluriView-Linux.git"
   },
   "type": "module",
   "workspaces": [

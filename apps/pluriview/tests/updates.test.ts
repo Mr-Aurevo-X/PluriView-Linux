@@ -17,7 +17,7 @@ const MANIFEST = JSON.stringify({
   platforms: {
     "windows-x86_64": {
       signature: "",
-      url: "https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/download/v9.1.0/PluriView_9.1.0_x64-setup.exe",
+      url: "https://github.com/MrAurevo/PluriView-Releases/releases/download/v9.1.0/PluriView_9.1.0_x64-setup.exe",
     },
   },
 });
@@ -34,11 +34,11 @@ test("la version affichée suit package.json, tauri.conf.json et Cargo.toml", ()
 test("le manifeste donne la version et la page de publication", () => {
   const manifest = parseUpdateManifest(MANIFEST);
   assert.equal(manifest?.version, "9.1.0");
-  assert.equal(releasePageUrl(manifest?.url ?? null), "https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/tag/v9.1.0");
+  assert.equal(releasePageUrl(manifest?.url ?? null), "https://github.com/MrAurevo/PluriView-Releases/releases/tag/v9.1.0");
   assert.equal(releasePageUrl("http://github.com/a/b/releases/download/v1.0.0/x.exe"), RELEASES_PAGE);
   assert.equal(releasePageUrl("https://evil.example/a/b/releases/download/v1.0.0/x.exe"), RELEASES_PAGE);
   assert.equal(releasePageUrl("https://github.com/someone/PluriView-Releases/releases/download/v1.0.0/x.exe"), RELEASES_PAGE);
-  assert.equal(releasePageUrl("https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/download/latest/x.exe"), RELEASES_PAGE);
+  assert.equal(releasePageUrl("https://github.com/MrAurevo/PluriView-Releases/releases/download/latest/x.exe"), RELEASES_PAGE);
   assert.equal(parseUpdateManifest('{"version":"latest"}'), null);
   assert.equal(parseUpdateManifest("pas du json"), null);
 });
@@ -59,7 +59,7 @@ test("décide entre à jour, disponible, rien de publié et erreur", () => {
 });
 
 test("le manifeste se lit sur le dépôt PluriView-Releases", () => {
-  assert.equal(RELEASES_PAGE, "https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/latest");
+  assert.equal(RELEASES_PAGE, "https://github.com/MrAurevo/PluriView-Releases/releases/latest");
 });
 
 test("le réglage de fréquence est relu proprement", () => {
@@ -73,7 +73,7 @@ test("le réglage de fréquence est relu proprement", () => {
 test("les scripts de publication visent PluriView-Releases", () => {
   for (const file of ["scripts/release-manifest.mjs", "scripts/publish-release.mjs"]) {
     const text = readFileSync(file, "utf8");
-    assert.ok(text.includes("Mr-Aurevo-X/PluriView-Releases"), file);
+    assert.ok(text.includes("MrAurevo/PluriView-Releases"), file);
     assert.ok(!/GamingView|-data\b/.test(text), file);
   }
 });
@@ -81,7 +81,7 @@ test("les scripts de publication visent PluriView-Releases", () => {
 test("le bandeau de mise à jour suit la phase et le bouton Plus tard", () => {
   const available = decideUpdate("1.0.0", { status: 200, body: MANIFEST });
   assert.equal(updateBanner(available, null)?.version, "9.1.0");
-  assert.equal(updateBanner(available, null)?.page, "https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/tag/v9.1.0");
+  assert.equal(updateBanner(available, null)?.page, "https://github.com/MrAurevo/PluriView-Releases/releases/tag/v9.1.0");
   assert.equal(updateBanner(available, "9.1.0"), null);
   assert.equal(updateBanner({ phase: "current", version: "2.0.0" }, null), null);
   assert.equal(updateBanner({ phase: "error", code: "network" }, null), null);
@@ -109,7 +109,7 @@ test("l'installeur passe par le script qui retire les chemins de build", () => {
 
 test("an installer moved to the new owner opens the right release page", () => {
   const file = (owner: string, host = "https://github.com") => `${host}/${owner}/PluriView-Releases/releases/download/v9.1.0/x.exe`;
-  const page = "https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/tag/v9.1.0";
+  const page = "https://github.com/MrAurevo/PluriView-Releases/releases/tag/v9.1.0";
   assert.equal(releasePageUrl(file("Mr-Aurevo-X")), page);
   assert.equal(releasePageUrl(file("MrAurevo")), page);
   for (const owner of ["mraurevo-x", "Mr-Aurevo", "evil/MrAurevo"]) assert.equal(releasePageUrl(file(owner)), RELEASES_PAGE, owner);

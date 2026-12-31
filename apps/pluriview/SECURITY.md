@@ -14,7 +14,7 @@ Outbound network (when it happens):
 - Update check: `latest.json` of the public PluriView-Releases repository (`github.com`, `release-assets.githubusercontent.com`, `objects.githubusercontent.com`)
 - Article pages you open by clicking
 
-Official builds: only the Releases of **https://github.com/Mr-Aurevo-X/PluriView-Releases**.  
+Official builds: only the Releases of **https://github.com/MrAurevo/PluriView-Releases**.  
 Forks / modified copies are **not** covered by this policy.
 
 ## Périmètre (FR)
@@ -43,7 +43,7 @@ Source officielle : ce dépôt. Les forks modifiés ne sont **pas** couverts.
 ## Reporting / Signalement
 
 Prefer a **private GitHub Security Advisory** on this repository:  
-https://github.com/Mr-Aurevo-X/ViewKit/security/advisories/new
+https://github.com/MrAurevo/ViewKit/security/advisories/new
 
 Do **not** open a public issue or pull request with exploit details.  
 This repo is a **read-only** distribution (`CONTRIBUTING.md`) — a private advisory is the **only** accepted security channel.

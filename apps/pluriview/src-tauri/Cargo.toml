@@ -1,11 +1,11 @@
 [package]
 name = "pluriview"
-version = "2.2.2"
+version = "2.2.3"
 description = "PluriView, journal local de la Belgique, de la France, du Luxembourg, de l'Europe et du monde"
 authors = ["Mr-Aurevo-X"]
 license = "GPL-3.0-or-later"
-repository = "https://github.com/Mr-Aurevo-X/ViewKit"
-homepage = "https://github.com/Mr-Aurevo-X/PluriView-Releases"
+repository = "https://github.com/MrAurevo/ViewKit"
+homepage = "https://github.com/MrAurevo/PluriView-Releases"
 edition = "2021"
 rust-version = "1.92"
 

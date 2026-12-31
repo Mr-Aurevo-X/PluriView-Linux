@@ -11,8 +11,8 @@ const APP = "http://tauri.localhost";
 
 test("external_https_links_go_to_the_browser", () => {
   assert.equal(
-    externalUrl("https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/tag/v2.0.1", APP),
-    "https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/tag/v2.0.1",
+    externalUrl("https://github.com/MrAurevo/PluriView-Releases/releases/tag/v2.0.1", APP),
+    "https://github.com/MrAurevo/PluriView-Releases/releases/tag/v2.0.1",
   );
   assert.equal(externalUrl("https://www.lesoir.be/123/article?x=1", APP), "https://www.lesoir.be/123/article?x=1");
 });

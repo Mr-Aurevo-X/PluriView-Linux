@@ -16,7 +16,7 @@ use url::Url;
 const USER_AGENT: &str = concat!(
     "PluriView/",
     env!("CARGO_PKG_VERSION"),
-    " (+https://github.com/Mr-Aurevo-X/ViewKit)"
+    " (+https://github.com/MrAurevo/ViewKit)"
 );
 const MAX_FEEDS: usize = 80;
 const MAX_BODY: usize = 1_500_000;
@@ -29,10 +29,10 @@ const MAX_TRANSLATION_CACHE: usize = 1500;
 /// Flatpak sur `PluriView-Linux` (vérification opt-in sous Linux).
 #[cfg(not(target_os = "linux"))]
 const UPDATE_URL: &str =
-    "https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/latest/download/latest.json";
+    "https://github.com/MrAurevo/PluriView-Releases/releases/latest/download/latest.json";
 #[cfg(target_os = "linux")]
 const UPDATE_URL: &str =
-    "https://github.com/Mr-Aurevo-X/PluriView-Linux/releases/latest/download/latest.json";
+    "https://github.com/MrAurevo/PluriView-Linux/releases/latest/download/latest.json";
 const UPDATE_HOSTS: [&str; 3] = [
     "github.com",
     "release-assets.githubusercontent.com",
@@ -807,7 +807,7 @@ mod tests {
             concat!(
                 "PluriView/",
                 env!("CARGO_PKG_VERSION"),
-                " (+https://github.com/Mr-Aurevo-X/ViewKit)"
+                " (+https://github.com/MrAurevo/ViewKit)"
             )
         );
     }
@@ -821,7 +821,7 @@ mod tests {
             )
             .unwrap()
         ));
-        assert!(!update_url_ok(&Url::parse("http://github.com/Mr-Aurevo-X/PluriView-Releases/releases/latest/download/latest.json").unwrap()));
+        assert!(!update_url_ok(&Url::parse("http://github.com/MrAurevo/PluriView-Releases/releases/latest/download/latest.json").unwrap()));
         assert!(!update_url_ok(
             &Url::parse("https://example.com/latest.json").unwrap()
         ));
@@ -860,9 +860,11 @@ mod tests {
     /// PluriView-Releases, déjà transféré) : chacune est suivie, sans atteindre la limite.
     #[test]
     fn update_check_follows_a_transferred_repository() {
-        let new_owner = super::UPDATE_URL.replace("/Mr-Aurevo-X/", "/MrAurevo/");
-        assert_ne!(new_owner, super::UPDATE_URL);
+        let new_owner = super::UPDATE_URL.to_string();
+        let old_owner = new_owner.replace("/MrAurevo/", "/Mr-Aurevo-X/");
+        assert_ne!(new_owner, old_owner);
         let hops = [
+            old_owner,
             new_owner.clone(),
             new_owner.replace("/latest/download/", "/download/v9.1.0/"),
             "https://release-assets.githubusercontent.com/github-production-release-asset/1/2?sp=r"
@@ -885,9 +887,9 @@ mod tests {
     #[test]
     fn update_manifest_matches_the_platform() {
         #[cfg(target_os = "linux")]
-        assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/PluriView-Linux/"));
+        assert!(super::UPDATE_URL.starts_with("https://github.com/MrAurevo/PluriView-Linux/"));
         #[cfg(not(target_os = "linux"))]
-        assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/PluriView-Releases/"));
+        assert!(super::UPDATE_URL.starts_with("https://github.com/MrAurevo/PluriView-Releases/"));
         assert!(!super::UPDATE_URL.ends_with(".exe"));
         assert_eq!(super::CHANNEL, if cfg!(target_os = "linux") { "flatpak" } else if cfg!(target_os = "android") { "manual" } else { "github" });
     }

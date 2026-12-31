@@ -8,9 +8,9 @@ The license is the GNU General Public License, version 3 or later (`LICENSE`). T
 
 ## 1. License and official builds
 
-PluriView is free software under GPL-3.0-or-later. Source code: https://github.com/Mr-Aurevo-X/ViewKit (`apps/pluriview`).
+PluriView is free software under GPL-3.0-or-later. Source code: https://github.com/MrAurevo/ViewKit (`apps/pluriview`).
 
-Official binaries: the GitHub Releases of `Mr-Aurevo-X/PluriView-Releases`. On Linux, the only official format is the Flatpak `org.mraurevox.PluriView`, published on the GitHub Releases of `Mr-Aurevo-X/PluriView-Linux`. Versions 2.0.6 and earlier were published under the PolyForm Noncommercial License 1.0.0 and remain under that license.
+Official binaries: the GitHub Releases of `MrAurevo/PluriView-Releases`. On Linux, the only official format is the Flatpak `org.mraurevox.PluriView`, published on the GitHub Releases of `MrAurevo/PluriView-Linux`. Versions 2.0.6 and earlier were published under the PolyForm Noncommercial License 1.0.0 and remain under that license.
 
 Copies must keep the copyright notices, the source headers and the legal texts, as the GPL requires. Names and logos: see `TRADEMARK.md`.
 

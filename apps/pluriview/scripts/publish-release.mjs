@@ -42,7 +42,7 @@ if (process.argv.includes("--preflight")) {
   process.exit(0);
 }
 
-const REPO = "Mr-Aurevo-X/PluriView-Releases";
+const REPO = "MrAurevo/PluriView-Releases";
 const version = JSON.parse(readFileSync("package.json", "utf8")).version;
 const tag = `v${version}`;
 const dir = process.env.NSIS_DIR ?? "src-tauri/target/release/bundle/nsis";
